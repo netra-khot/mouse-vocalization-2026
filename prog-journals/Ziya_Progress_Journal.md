@@ -1,6 +1,6 @@
 # Ziya's Progress Journal
 
-## To-Do List
+## To-Do List (from like June-ish)
 - Review signal processing code + refined based on application performance
 - How can we visualize the PCA dimensions? is that even possible?
 - Look into fixing rigid form of the spectrograms -> created as a result of the 100 timesteps?
@@ -11,12 +11,16 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
-## Nov 27, 2026
+## Nov 29, 2026
 **Duration: **
 - 
 
+## Nov 27, 2026
+**Duration: 30 min**
+- Clean up repo + gave up prepping for call
+
 ## Nov 25, 2026
-**Duration: 1 **
+**Duration: 1 hr**
 - something about jump study idk (added this in late)
 
 ## Nov 12, 2026
