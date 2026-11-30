@@ -12,8 +12,23 @@
 - Could probably add best model saving/tracking @ sm pt
 
 ## Nov 29, 2026
-**Duration: **
-- 
+**Duration: 1 hr**
+- Went thru the Thanksgiving call transcript + made notes
+- Made histogram of median level of jump free streteches
+    - For calls w/ jumps there were tentative bumps near 48, 59, 68, 78 kHz
+    - For all calls together it was one broad hill
+- Made a histogram of jump sizes (79 jumps)
+    - No clear bumps at multiples of 10 kHz
+    - Histograms starts at 10 kHz b/c of the detection threshold, which may hide single mode steps (??)
+- Compared starting level by direction of the first jump
+    - Calls that jump up start around 45 kHz
+    - Calls that jump down start around 76 kHz
+- Tried a simple classifier on lowest and highest frequney of the first stretch
+    - Found that call length confounds those features (long calls look high js from having more time to wander)
+    - Using a fixed window instead drops most low calls, since they jump w/i 10 frames
+- Looked at the level before and after the first jump (558 calls)
+    - Down jumps land near 48 kHz and up jumps land near 70 kHz, so the middle range isn't like consistent
+- To-do: Email Dr. Tripp about inconsistent 'stable' landing frequency, talk to Netra about 40 kHz cutoff
 
 ## Nov 27, 2026
 **Duration: 30 min**
