@@ -11,6 +11,12 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Nov 30, 2026
+**Duation: 1 hr**
+- Looked into different mode levels based on freq discrepancies
+    - Made more graphs to support findings
+- To do: reply to Dr. Tripp's email w/ updates
+
 ## Nov 29, 2026
 **Duration: 1 hr**
 - Went thru the Thanksgiving call transcript + made notes
