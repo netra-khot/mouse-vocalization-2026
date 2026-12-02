@@ -11,6 +11,10 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 1, 2026
+**Duration: 1 hr**
+- Looked into the 41 khz mystery, need to talk to Dr. Tripp during Friday call abt it
+
 ## Nov 30, 2026
 **Duation: 1 hr**
 - Looked into different mode levels based on freq discrepancies
