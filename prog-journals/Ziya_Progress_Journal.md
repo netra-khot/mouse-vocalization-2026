@@ -11,6 +11,12 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 2, 2026
+**Duration: 1 hr**
+- Solved mystery of background noise
+- Looks like this might be a bigger issue than we thought, b/c most of the calls have it
+- When I filtered out the calls I wasn't confident of, over 60% of the calls were filtered (that's bad!)
+
 ## Dec 1, 2026
 **Duration: 1 hr**
 - Looked into the 41 khz mystery, need to talk to Dr. Tripp during Friday call abt it
