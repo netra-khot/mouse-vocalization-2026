@@ -11,6 +11,11 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 3, 2026
+**Duration: 3.5 hrs**
+- im so exhausted from writing that email i'm going ot go sleep so i dont want to write this update
+- literally js read the email i sent on this date that summarizes everythign
+
 ## Dec 2, 2026
 **Duration: 1 hr**
 - Solved mystery of background noise
