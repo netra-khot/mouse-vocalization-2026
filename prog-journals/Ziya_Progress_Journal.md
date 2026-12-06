@@ -11,6 +11,12 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 5, 2026
+**Duration: 1 hr**
+- wrote notes from the 12/4 call
+- starting the 'blob detection' software (yes thats a thing)
+- to-do: need to manually label 150 specotrograms (great!)
+
 ## Dec 3, 2026
 **Duration: 3.5 hrs**
 - im so exhausted from writing that email i'm going ot go sleep so i dont want to write this update
