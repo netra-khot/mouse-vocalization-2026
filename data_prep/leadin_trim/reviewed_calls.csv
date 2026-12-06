@@ -1,0 +1,65 @@
+call,group,method,onset_ms,jumps,jump_times_ms,jump_gaps_ms,finite_frames,baseline_frames,baseline_frames_before_cut,tail_offset_khz
+DBA_3171_1405,annotated noise,Baseline,0,1,10.133,4.267,53,53,0,-14.766
+DBA_3171_1405,annotated noise,Fixed 10 ms,10,0,,,45,53,8,0.0
+DBA_3171_1405,annotated noise,Marked onset,10,0,,,45,53,8,0.0
+DBA_3171_1405,annotated noise,Retrack from onset,10,0,,,45,53,8,0.0
+DBA_3243_571,annotated noise,Baseline,0,1,10.667,2.133,65,65,0,-12.891
+DBA_3243_571,annotated noise,Fixed 10 ms,10,0,,,58,65,7,0.0
+DBA_3243_571,annotated noise,Marked onset,9,0,,,58,65,7,0.0
+DBA_3243_571,annotated noise,Retrack from onset,9,0,,,58,65,7,0.0
+DBA_3172_20,annotated noise,Baseline,0,2,6.400 14.400,3.200 5.867,28,28,0,-23.906
+DBA_3172_20,annotated noise,Fixed 10 ms,10,0,,,16,28,12,0.0
+DBA_3172_20,annotated noise,Marked onset,6,1,14.400,5.867,21,28,7,-10.312
+DBA_3172_20,annotated noise,Retrack from onset,6,1,14.400,5.867,21,28,7,-10.312
+DBA_3171_1543,annotated noise,Baseline,0,1,12.267,9.067,84,84,0,-12.891
+DBA_3171_1543,annotated noise,Fixed 10 ms,10,0,,,77,84,7,0.0
+DBA_3171_1543,annotated noise,Marked onset,8,0,,,77,84,7,0.0
+DBA_3171_1543,annotated noise,Retrack from onset,8,0,,,77,84,7,0.0
+DBA_3168_672,annotated noise,Baseline,0,1,11.733,4.800,191,191,0,-45.703
+DBA_3168_672,annotated noise,Fixed 10 ms,10,0,,,185,191,6,0.0
+DBA_3168_672,annotated noise,Marked onset,12,0,,,184,191,7,0.0
+DBA_3168_672,annotated noise,Retrack from onset,12,0,,,184,191,7,0.0
+DBA_3245_451,annotated noise,Baseline,0,1,6.400,3.200,64,64,0,-24.844
+DBA_3245_451,annotated noise,Fixed 10 ms,10,0,,,50,64,14,0.0
+DBA_3245_451,annotated noise,Marked onset,6,0,,,57,64,7,0.0
+DBA_3245_451,annotated noise,Retrack from onset,6,0,,,57,64,7,0.0
+DBA_3168_473,early jump candidate,Baseline,0,1,7.467,5.333,46,46,0,-12.188
+DBA_3168_473,early jump candidate,Fixed 10 ms,10,0,,,37,46,9,0.0
+DBA_3168_473,early jump candidate,Marked onset,7,0,,,42,46,4,0.0
+DBA_3168_473,early jump candidate,Retrack from onset,7,0,,,42,46,4,0.0
+DBA_3170_1073,early jump candidate,Baseline,0,1,9.600,5.333,75,75,0,-10.078
+DBA_3170_1073,early jump candidate,Fixed 10 ms,10,0,,,69,75,6,0.0
+DBA_3170_1073,early jump candidate,Marked onset,5,0,,,70,75,5,0.0
+DBA_3170_1073,early jump candidate,Retrack from onset,5,0,,,70,75,5,0.0
+DBA_9857_223,early jump candidate,Baseline,0,1,10.667,0.533,37,37,0,-21.328
+DBA_9857_223,early jump candidate,Fixed 10 ms,10,1,10.667,0.533,21,37,16,-21.328
+DBA_9857_223,early jump candidate,Marked onset,0,1,10.667,0.533,37,37,0,-21.328
+DBA_9857_223,early jump candidate,Retrack from onset,0,1,10.667,0.533,37,37,0,-21.328
+DBA_9857_179,early jump candidate,Baseline,0,1,12.267,0.533,55,55,0,-19.922
+DBA_9857_179,early jump candidate,Fixed 10 ms,10,1,12.267,0.533,42,55,13,-19.922
+DBA_9857_179,early jump candidate,Marked onset,3,1,12.267,0.533,55,55,0,-19.922
+DBA_9857_179,early jump candidate,Retrack from onset,3,1,12.267,0.533,55,55,0,-19.922
+DBA_3245_142,early jump candidate,Baseline,0,1,14.400,0.533,45,45,0,-22.969
+DBA_3245_142,early jump candidate,Fixed 10 ms,10,1,14.400,0.533,35,45,10,-22.969
+DBA_3245_142,early jump candidate,Marked onset,4,1,14.400,0.533,45,45,0,-22.969
+DBA_3245_142,early jump candidate,Retrack from onset,4,1,14.400,0.533,45,45,0,-22.969
+DBA_3070_107,no jump control,Baseline,0,0,,,113,113,0,0.0
+DBA_3070_107,no jump control,Fixed 10 ms,10,0,,,94,113,19,0.0
+DBA_3070_107,no jump control,Marked onset,0,0,,,113,113,0,0.0
+DBA_3070_107,no jump control,Retrack from onset,0,0,,,113,113,0,0.0
+DBA_3070_137,no jump control,Baseline,0,0,,,60,60,0,0.0
+DBA_3070_137,no jump control,Fixed 10 ms,10,0,,,47,60,13,0.0
+DBA_3070_137,no jump control,Marked onset,3,0,,,60,60,0,0.0
+DBA_3070_137,no jump control,Retrack from onset,3,0,,,60,60,0,0.0
+DBA_3070_175,no jump control,Baseline,0,0,,,67,67,0,0.0
+DBA_3070_175,no jump control,Fixed 10 ms,10,0,,,51,67,16,0.0
+DBA_3070_175,no jump control,Marked onset,1,0,,,67,67,0,0.0
+DBA_3070_175,no jump control,Retrack from onset,1,0,,,67,67,0,0.0
+DBA_3070_205,no jump control,Baseline,0,0,,,177,177,0,0.0
+DBA_3070_205,no jump control,Fixed 10 ms,10,0,,,165,177,12,0.0
+DBA_3070_205,no jump control,Marked onset,2,0,,,177,177,0,0.0
+DBA_3070_205,no jump control,Retrack from onset,2,0,,,177,177,0,0.0
+DBA_3070_377,no jump control,Baseline,0,0,,,185,185,0,0.0
+DBA_3070_377,no jump control,Fixed 10 ms,10,0,,,177,185,8,0.0
+DBA_3070_377,no jump control,Marked onset,6,0,,,181,185,4,0.0
+DBA_3070_377,no jump control,Retrack from onset,6,0,,,181,185,4,0.0
