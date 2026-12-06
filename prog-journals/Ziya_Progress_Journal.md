@@ -12,9 +12,10 @@
 - Could probably add best model saving/tracking @ sm pt
 
 ## Dec 5, 2026
-**Duration: **
+**Duration: 1 hr**
 - wrote notes from the 12/4 call
-
+- starting the 'blob detection' software (yes thats a thing)
+- to-do: need to manually label 150 specotrograms (great!)
 
 ## Dec 3, 2026
 **Duration: 3.5 hrs**
