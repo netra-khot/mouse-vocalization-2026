@@ -11,6 +11,11 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 5, 2026
+**Duration: **
+- wrote notes from the 12/4 call
+
+
 ## Dec 3, 2026
 **Duration: 3.5 hrs**
 - im so exhausted from writing that email i'm going ot go sleep so i dont want to write this update
