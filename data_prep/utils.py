@@ -1,4 +1,3 @@
-from os import times
 import sys
 from pathlib import Path
 
@@ -7,12 +6,9 @@ import soundfile as sf
 import librosa
 from scipy.signal import butter, sosfiltfilt, find_peaks
 from scipy.ndimage import binary_closing, binary_dilation, binary_opening
-import matplotlib.pyplot as plt
 import pandas as pd
 import pickle
-import cv2
 
-# finds the project root based where utils.py is located in the mouse vocal 2026 folder
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT)) # adds if it isnt already in sys.path
@@ -69,77 +65,23 @@ def get_spectrogram(
     if apply_bandpass:
         audio = bandpass_filter(audio, sr, low_hz=low_hz, high_hz=high_hz) # bandpass filter the audio to remove noise (only selected freq range)
 
-    S = np.abs(librosa.stft(audio, n_fft=n_fft, hop_length=hop_length, window="hamming")) # split the audio into windows to check strength of the file
-    freqs = librosa.fft_frequencies(sr=sr, n_fft=n_fft) # calc frequencies for each bin
-    times = librosa.frames_to_time(np.arange(S.shape[1]), sr=sr, hop_length=hop_length) # calculate time for each frame
+    return _spectrogram_axes(audio, sr, n_fft, hop_length)
 
-    return times, freqs, S
 
-def quick_spectrogram(sig, sr, n_fft=1024, hop_length=128): # makes the spectrograms we see in audio_preprocess01
-    S = np.abs(
-        librosa.stft(
-            sig,
-            n_fft=n_fft,
-            hop_length=hop_length,
-            window="hamming",
-        )
-    )
-
+def _spectrogram_axes(audio, sr, n_fft, hop_length):
+    magnitude = np.abs(librosa.stft(audio, n_fft=n_fft, hop_length=hop_length, window="hamming"))
     freqs = librosa.fft_frequencies(sr=sr, n_fft=n_fft)
-    times = librosa.frames_to_time(
-        np.arange(S.shape[1]),
-        sr=sr,
-        hop_length=hop_length,
-    )
+    times = librosa.frames_to_time(np.arange(magnitude.shape[1]), sr=sr, hop_length=hop_length)
+    return times, freqs, magnitude
 
-    return librosa.amplitude_to_db(S, ref=np.max), freqs, times
 
-def load_spectrogram( # this entire method basically uses methods above to load and plot a spectrogram for given file
-    filename,
-    filtered=False,
-    target_sr=None,
-    low_hz=2500,
-    high_hz=100000,
-    n_fft=1024,
-    hop_length=128,
-    plot=False,
-    figsize=(16, 4),
-):
-    path = find_audio_file(filename)
+def quick_spectrogram(sig, sr, n_fft=1024, hop_length=128):
+    times, freqs, magnitude = _spectrogram_axes(sig, sr, n_fft, hop_length)
+    return librosa.amplitude_to_db(magnitude, ref=np.max), freqs, times
 
-    audio, sr = load_audio(path, target_sr=target_sr)
-
-    if filtered:
-        audio = bandpass_filter(audio, sr, low_hz, high_hz)
-
-    S_db, freqs, times = quick_spectrogram(
-        audio,
-        sr,
-        n_fft=n_fft,
-        hop_length=hop_length,
-    )
-
-    if plot:
-        plt.figure(figsize=figsize)
-        plt.pcolormesh(
-            times * 1000,
-            freqs / 1000,
-            S_db,
-            shading="auto",
-            cmap="magma",
-            vmin=-60,
-            vmax=0,
-        )
-        plt.xlabel("Time (ms)")
-        plt.ylabel("Frequency (kHz)")
-        plt.title(filename)
-        plt.tight_layout()
-        plt.show()
-
-    return S_db, freqs, times
 
 def background_snr_db(magnitude, freqs, window_hz=20000):
-    
+
     from scipy.ndimage import median_filter
 
     magnitude_db = 20 * np.log10(magnitude + 1e-12)
@@ -158,9 +100,6 @@ def track_ridge_tfridge_like(
     max_jump_hz=None,
     min_snr_db=None,
 ):
-    # min_snr_db: if set, only peaks at least this many dB above the local background
-    # (see background_snr_db) can be picked, and frames with nothing above it are treated
-    # as inactive. None = old behaviour.
 
     n_times = magnitude.shape[1]
 
@@ -170,9 +109,6 @@ def track_ridge_tfridge_like(
     snr = None
     if min_snr_db is not None:
         snr = background_snr_db(magnitude, freqs)
-        # a frame only counts if it has a real local peak above the threshold. (checking the
-        # loudest bin isn't enough: that can be the 20 or 100 kHz edge, which isn't a peak, and
-        # then the tracker gets forced onto the edge and draws a spike there)
         inner = (freqs > freqs[0] + 1000) & (freqs < freqs[-1] - 1000)
         has_peak = np.zeros(n_times, dtype=bool)
         for t in np.flatnonzero(active_bins):
@@ -180,10 +116,6 @@ def track_ridge_tfridge_like(
             p = p[inner[p]]
             has_peak[t] = len(p) > 0 and snr[p, t].max() >= min_snr_db
         active_bins = np.asarray(active_bins, dtype=bool) & has_peak
-        # drop stretches shorter than 3 frames (~1.5 ms). a lone frame where only a noise peak
-        # clears the threshold has no neighbours to keep the tracker on the band, so it just
-        # takes the loudest noise peak and draws a spike
-        from scipy.ndimage import binary_opening
         active_bins = binary_opening(active_bins, structure=np.ones(3, dtype=bool))
 
     active_indices = np.flatnonzero(active_bins)
@@ -217,10 +149,6 @@ def track_ridge_tfridge_like(
             peaks, _ = find_peaks(spectrum)
 
             if snr is not None:
-                # ignore peaks right at the 20 / 100 kHz edges of the range. the threshold is only
-                # used to decide which frames count (above); faint peaks stay as candidates so the
-                # tracker can keep following a band that is fading out instead of being forced
-                # onto the one loud thing left in the frame
                 peaks = peaks[(freqs[peaks] > freqs[0] + 1000) & (freqs[peaks] < freqs[-1] - 1000)]
 
             # if no local peak exists --> use strongest bin
@@ -248,104 +176,10 @@ def track_ridge_tfridge_like(
 
             emission_scores.append(candidate_score)
 
-        number_of_frames = len(segment_times)
-
-        best_scores = [None] * number_of_frames
-        backpointers = [None] * number_of_frames
-
-        best_scores[0] = emission_scores[0].copy()
-        backpointers[0] = np.full(
-            len(candidate_bins[0]),
-            -1,
-            dtype=int,
+        _write_ridge_path(
+            segment_times, candidate_bins, emission_scores, freqs, magnitude,
+            jump_penalty, max_jump_hz, freq_traj, amplitude_traj,
         )
-
-        for i in range(1, number_of_frames):
-
-            current_candidates = candidate_bins[i]
-            previous_candidates = candidate_bins[i - 1]
-
-            current_freqs = freqs[current_candidates]
-            previous_freqs = freqs[previous_candidates]
-
-            current_scores = np.full(
-                len(current_candidates),
-                -np.inf,
-                dtype=float,
-            )
-
-            current_backpointers = np.full(
-                len(current_candidates),
-                -1,
-                dtype=int,
-            )
-
-            for current_index, current_frequency in enumerate(current_freqs):
-
-                frequency_changes_hz = np.abs(
-                    previous_freqs - current_frequency
-                )
-
-                transition_scores = (
-                    best_scores[i - 1]
-                    - jump_penalty * (frequency_changes_hz / 1000.0)
-                )
-
-                if max_jump_hz is not None:
-                    transition_scores[
-                        frequency_changes_hz > max_jump_hz
-                    ] = -np.inf
-
-                best_previous_index = np.argmax(transition_scores)
-                best_previous_score = transition_scores[
-                    best_previous_index
-                ]
-
-                if np.isfinite(best_previous_score):
-                    current_scores[current_index] = (
-                        best_previous_score
-                        + emission_scores[i][current_index]
-                    )
-
-                    current_backpointers[current_index] = (
-                        best_previous_index
-                    )
-
-            best_scores[i] = current_scores
-            backpointers[i] = current_backpointers
-
-        final_candidate = np.argmax(best_scores[-1])
-
-        if not np.isfinite(best_scores[-1][final_candidate]):
-            continue
-
-        selected_candidates = np.full(
-            number_of_frames,
-            -1,
-            dtype=int,
-        )
-
-        selected_candidates[-1] = final_candidate
-
-        for i in range(number_of_frames - 1, 0, -1):
-
-            selected_candidates[i - 1] = backpointers[i][
-                selected_candidates[i]
-            ]
-
-            if selected_candidates[i - 1] < 0:
-                break
-
-        for i, t in enumerate(segment_times):
-
-            selected_index = selected_candidates[i]
-
-            if selected_index < 0:
-                continue
-
-            frequency_bin = candidate_bins[i][selected_index]
-            freq_traj[t] = freqs[frequency_bin] # storing frequency for each time point in mft
-            amplitude_traj[t] = magnitude[frequency_bin, t] # storing amplitude for each time point in mft
 
     return freq_traj, amplitude_traj
 
@@ -379,36 +213,11 @@ def get_main_freq_traj(
         active_bins = np.zeros_like(times, dtype=bool)
         return times, freq_traj, amplitude_traj, active_bins
 
-    power = mag_usv ** 2
-    prob = power / (np.sum(power, axis=0, keepdims=True) + 1e-12)
-
-    entropy = -np.sum(prob * np.log2(prob + 1e-12), axis=0)
-
-    # Normalize entropy to [0, 1]
-    entropy = entropy / np.log2(prob.shape[0])
-
-    # Smooth entropy over 3 frames
-    if len(entropy) >= 3:
-        entropy_smooth = np.convolve(entropy, np.ones(3) / 3, mode="same")
-    else:
-        entropy_smooth = entropy
-
-    # Initial entropy detection
-    active_bins = entropy_smooth < entropy_threshold
-
-    # Remove isolated detections
-    active_bins = binary_opening(active_bins, structure=np.ones(min_active_bins))
-
-    # Fill tiny gaps
-    active_bins = binary_closing(active_bins, structure=np.ones(2))
-
-    #  Extend each detected vocalization by 2 frames on each side
-    active_bins = binary_dilation(active_bins, structure=np.ones(5))
+    active_bins = _entropy_activity(mag_usv, entropy_threshold, min_active_bins)
 
     freq_traj = np.full(mag_usv.shape[1], silence_value, dtype=float)
     amplitude_traj = np.full(mag_usv.shape[1], silence_value, dtype=float)
 
-    # only run argmax where we think there is a real signal
     if np.any(active_bins):
         freq_traj, amplitude_traj = track_ridge_tfridge_like(
             magnitude=mag_usv,
@@ -419,19 +228,6 @@ def get_main_freq_traj(
             max_jump_hz=None,
         )
 
-    # remove isolated frequency spikes without deleting actual jumps
-    # for i in range(1, len(freq_traj) - 1):
-    #     if not np.all(np.isfinite(freq_traj[i - 1:i + 2])):
-    #         continue
-
-    #     jump_before = abs(freq_traj[i] - freq_traj[i - 1])
-    #     jump_after = abs(freq_traj[i] - freq_traj[i + 1])
-    #     neighbors_match = abs(freq_traj[i - 1] - freq_traj[i + 1]) < 5000
-
-    #     if jump_before > 10000 and jump_after > 10000 and neighbors_match:
-    #         freq_traj[i] = np.nan
-    #         amplitude_traj[i] = np.nan
-    #         active_bins[i] = False
     jump_indices = np.where(np.abs(np.diff(freq_traj)) > 10000)[0] + 1
 
     freq_traj[jump_indices] = np.nan
@@ -459,10 +255,6 @@ def _track_ridge_branch(
     edge_margin_hz=0,
     harmonic_tol=None,
 ):
-    # max_drop_db: peaks this many dB below the frame's strongest are dropped (None = 20 top / 12 bottom)
-    # pick_extreme: keep only the lowest (bottom) / highest (top) strong peak (None = bottom only)
-    # min_snr_db: peaks must be this far above the local background (background_snr_db)
-    # harmonic_tol: drop peaks within this fraction of 2x or 3x a stronger peak in the frame
     if max_drop_db is None:
         max_drop_db = 20 if branch == "top" else 12
     if pick_extreme is None:
@@ -532,7 +324,6 @@ def _track_ridge_branch(
         if len(peaks) > 0:
             strongest_peak_db = np.max(magnitude_db[peaks, t])
 
-            # maximum_drop_db = 20 if branch == "top" else 12
 
             strong_enough = (
                 magnitude_db[peaks, t]
@@ -542,12 +333,6 @@ def _track_ridge_branch(
             peaks = peaks[strong_enough]
             db_above_noise = db_above_noise[strong_enough]
 
-        # Choose the lowest (bottom) / highest (top) strong peak
-        # if branch == "bottom" and len(peaks) > 0:
-        #     lowest_index = np.argmin(freqs[peaks])
-        #
-        #     peaks = peaks[[lowest_index]]
-        #     db_above_noise = db_above_noise[[lowest_index]]
         if pick_extreme and len(peaks) > 0:
             pick = np.argmin(freqs[peaks]) if branch == "bottom" else np.argmax(freqs[peaks])
 
@@ -612,121 +397,47 @@ def _track_ridge_branch(
     segments = np.split(usable_indices, split_locations)
 
     for segment_times in segments:
-        number_of_frames = len(segment_times)
-
-        if number_of_frames == 0:
-            continue
-
-        best_scores = [None] * number_of_frames
-        backpointers = [None] * number_of_frames
-
-        first_t = segment_times[0]
-
-        best_scores[0] = candidate_scores_by_time[
-            first_t
-        ].copy()
-
-        backpointers[0] = np.full(
-            len(candidate_bins_by_time[first_t]),
-            -1,
-            dtype=int,
+        _write_ridge_path(
+            segment_times,
+            [candidate_bins_by_time[t] for t in segment_times],
+            [candidate_scores_by_time[t] for t in segment_times],
+            freqs, magnitude, jump_penalty, max_jump_hz, freq_traj, amplitude_traj,
         )
+    return freq_traj, amplitude_traj
 
-        for i in range(1, number_of_frames):
-            current_t = segment_times[i]
-            previous_t = segment_times[i - 1]
 
-            current_candidates = candidate_bins_by_time[current_t]
-            previous_candidates = candidate_bins_by_time[previous_t]
+def _write_ridge_path(
+    times, candidates, scores, freqs, magnitude, jump_penalty, max_jump_hz,
+    freq_traj, amplitude_traj,
+):
+    best_scores = scores[0]
+    backpointers = []
+    for previous, current, emissions in zip(candidates, candidates[1:], scores[1:]):
+        changes = np.abs(freqs[previous][:, None] - freqs[current])
+        transitions = best_scores[:, None] - jump_penalty * (changes / 1000.0)
+        if max_jump_hz is not None:
+            transitions[changes > max_jump_hz] = -np.inf
+        best_previous = np.argmax(transitions, axis=0)
+        previous_scores = transitions[best_previous, np.arange(len(current))]
+        reachable = np.isfinite(previous_scores)
+        best_scores = np.full(len(current), -np.inf)
+        best_scores[reachable] = previous_scores[reachable] + emissions[reachable]
+        backpointers.append(np.where(reachable, best_previous, -1))
 
-            current_freqs = freqs[current_candidates]
-            previous_freqs = freqs[previous_candidates]
+    selected = np.argmax(best_scores)
+    if not np.isfinite(best_scores[selected]):
+        return
 
-            current_scores = np.full(
-                len(current_candidates),
-                -np.inf,
-            )
-
-            current_backpointers = np.full(
-                len(current_candidates),
-                -1,
-                dtype=int,
-            )
-
-            for current_index, current_frequency in enumerate(
-                current_freqs
-            ):
-                frequency_changes_hz = np.abs(
-                    previous_freqs - current_frequency
-                )
-
-                transition_scores = (
-                    best_scores[i - 1]
-                    - jump_penalty
-                    * (frequency_changes_hz / 1000)
-                )
-
-                if max_jump_hz is not None:
-                    transition_scores[
-                        frequency_changes_hz > max_jump_hz
-                    ] = -np.inf
-
-                best_previous_index = np.argmax(
-                    transition_scores
-                )
-
-                best_previous_score = transition_scores[
-                    best_previous_index
-                ]
-
-                if np.isfinite(best_previous_score):
-                    current_scores[current_index] = (
-                        best_previous_score
-                        + candidate_scores_by_time[
-                            current_t
-                        ][current_index]
-                    )
-
-                    current_backpointers[current_index] = (
-                        best_previous_index
-                    )
-
-            best_scores[i] = current_scores
-            backpointers[i] = current_backpointers
-
-        final_candidate = np.argmax(best_scores[-1])
-
-        if not np.isfinite(
-            best_scores[-1][final_candidate]
-        ):
-            continue
-
-        selected = np.full(
-            number_of_frames,
-            -1,
-            dtype=int,
-        )
-
-        selected[-1] = final_candidate
-
-        for i in range(number_of_frames - 1, 0, -1):
-            selected[i - 1] = backpointers[i][selected[i]]
-
-            if selected[i - 1] < 0:
+    for i in range(len(times) - 1, -1, -1):
+        t = times[i]
+        bin_index = candidates[i][selected]
+        freq_traj[t] = freqs[bin_index]
+        amplitude_traj[t] = magnitude[bin_index, t]
+        if i:
+            selected = backpointers[i - 1][selected]
+            if selected < 0:
                 break
 
-        for i, t in enumerate(segment_times):
-            if selected[i] < 0:
-                continue
-
-            frequency_bin = candidate_bins_by_time[t][
-                selected[i]
-            ]
-
-            freq_traj[t] = freqs[frequency_bin]
-            amplitude_traj[t] = magnitude[frequency_bin, t]
-
-    return freq_traj, amplitude_traj
 
 def track_bottom_ridge_tfridge_like(
     magnitude,
@@ -778,15 +489,18 @@ def ridge_spectrogram(audio_path, freq_min=20000, freq_max=100000, n_fft=1024, h
     freqs, mag = freqs[mask], magnitude[mask]
     if mag.shape[0] < 2:
         return times, freqs, mag, np.zeros(len(times), dtype=bool)
-    power = mag ** 2
-    p = power / (power.sum(axis=0, keepdims=True) + 1e-12)
-    entropy = -(p * np.log2(p + 1e-12)).sum(axis=0) / np.log2(len(freqs))
+    return times, freqs, mag, _entropy_activity(mag, entropy_threshold, 2)
+
+
+def _entropy_activity(magnitude, threshold, min_active_bins):
+    power = magnitude ** 2
+    probability = power / (power.sum(axis=0, keepdims=True) + 1e-12)
+    entropy = -(probability * np.log2(probability + 1e-12)).sum(axis=0) / np.log2(magnitude.shape[0])
     if len(entropy) >= 3:
         entropy = np.convolve(entropy, np.ones(3) / 3, mode="same")
-    active = binary_opening(entropy < entropy_threshold, structure=np.ones(2))
+    active = binary_opening(entropy < threshold, structure=np.ones(min_active_bins))
     active = binary_closing(active, structure=np.ones(2))
-    active = binary_dilation(active, structure=np.ones(5))
-    return times, freqs, mag, active
+    return binary_dilation(active, structure=np.ones(5))
 
 
 def extract_ridges(
@@ -802,7 +516,6 @@ def extract_ridges(
     harmonic_tol=0.04,
     min_piece_frames=3,
 ):
-    # main / bottom / top ridges on the same spectrogram and activity mask, no cleanup afterwards
     times, freqs, mag, active = ridge_spectrogram(audio_path, freq_min, freq_max, n_fft, hop_length,
                                                   entropy_threshold)
     out = dict(times=times, freqs=freqs, mag=mag, active=active)
@@ -826,7 +539,6 @@ def extract_ridges(
         for name in ("main", "bottom", "top"):
             out[name], out[name + "_amp"] = drop_short_pieces(out[name], out[name + "_amp"], min_frames=min_piece_frames)
     return out
-
 
 
 def frame_peaks(spectrum, snr_col, freqs, min_snr_db=15, rel_amp=0.5, min_sep_hz=3000,
@@ -862,9 +574,6 @@ def _predict_ridge_freq(ridge, t, max_slope_hz):
 
 def track_dual_ridges(magnitude, freqs, active, min_snr_db=15, rel_amp=0.5, min_sep_hz=3000,
                       edge_margin_hz=1000, harmonic_tol=0.04, max_step_hz=5000, max_gap=1, min_frames=3):
-    # returns a list of ridges, each dict(frames, freq_hz, amplitude); peaks are linked frame to frame
-    # to the frequency predicted from the ridge's recent slope (miss <= max_step_hz); a ridge may skip
-    # max_gap frames before it ends
     from scipy.optimize import linear_sum_assignment
 
     snr = background_snr_db(magnitude, freqs)
@@ -944,42 +653,7 @@ def get_dual_freq_traj(
             inactive.copy(),
         )
 
-    power = mag_usv ** 2
-
-    probability = power / (
-        np.sum(power, axis=0, keepdims=True) + 1e-12
-    )
-
-    entropy = -np.sum(
-        probability * np.log2(probability + 1e-12),
-        axis=0,
-    )
-
-    entropy /= np.log2(probability.shape[0])
-
-    if len(entropy) >= 3:
-        entropy = np.convolve(
-            entropy,
-            np.ones(3) / 3,
-            mode="same",
-        )
-
-    detected_bins = entropy < entropy_threshold
-
-    detected_bins = binary_opening(
-        detected_bins,
-        structure=np.ones(min_active_bins),
-    )
-
-    detected_bins = binary_closing(
-        detected_bins,
-        structure=np.ones(2),
-    )
-
-    detected_bins = binary_dilation(
-        detected_bins,
-        structure=np.ones(5),
-    )
+    detected_bins = _entropy_activity(mag_usv, entropy_threshold, min_active_bins)
 
     # Convert the USV spectrogram to decibels
     magnitude_db = librosa.amplitude_to_db(
@@ -1046,7 +720,6 @@ def get_dual_freq_traj(
                 - magnitude_db[second_peak, t]
             )
 
-            # Require a strong second peak separated by 15 kHz
             if (
                 separation >= 10000
                 and amplitude_difference <= 12
@@ -1130,7 +803,6 @@ def get_dual_freq_traj(
         )
     )
 
-   
 
     top_freq, top_amplitude = (
         track_top_ridge_tfridge_like(
@@ -1146,21 +818,7 @@ def get_dual_freq_traj(
             jump_penalty=0.8,
         )
     ) 
-    # Remove short downward branch switches from the top trajectory
-    changes = np.diff(top_freq)
-
-    drops = np.where(changes < -10000)[0] + 1
-    rises = np.where(changes > 10000)[0] + 1
-
-    for start in drops:
-        possible_ends = rises[
-            (rises > start) & (rises - start <= 35)
-        ]
-
-        if len(possible_ends):
-            end = possible_ends[0]
-            top_freq[start:end] = np.nan
-            top_amplitude[start:end] = np.nan
+    _remove_downward_excursions(top_freq, top_amplitude, 35)
 
     # Connect the surrounding upper-ridge sections
     top_freq = (
@@ -1169,59 +827,48 @@ def get_dual_freq_traj(
         .to_numpy()
     )
 
-    
 
-       
+    freq = bottom_freq.copy()
+    amplitude = bottom_amplitude.copy()
+    i = 1
 
-    # Remove short branch switches
-    cleaned = []
+    while i < len(freq) - 1:
+        if not (
+            np.isfinite(freq[i - 1])
+            and np.isfinite(freq[i])
+        ):
+            i += 1
+            continue
 
-    for freq, amplitude in [
-        (bottom_freq, bottom_amplitude),
-    ]:
-        freq = freq.copy()
-        amplitude = amplitude.copy()
-        i = 1
+        baseline = freq[i - 1]
 
-        while i < len(freq) - 1:
-            if not (
-                np.isfinite(freq[i - 1])
-                and np.isfinite(freq[i])
-            ):
-                i += 1
-                continue
+        if abs(freq[i] - baseline) <= 15000:
+            i += 1
+            continue
 
-            baseline = freq[i - 1]
+        start = i
+        j = i + 1
 
-            if abs(freq[i] - baseline) <= 15000:
-                i += 1
-                continue
+        while (
+            j < len(freq)
+            and j - start <= 4
+            and np.isfinite(freq[j])
+            and abs(freq[j] - baseline) > 5000
+        ):
+            j += 1
 
-            start = i
-            j = i + 1
+        if (
+            j < len(freq)
+            and j - start <= 4
+            and np.isfinite(freq[j])
+            and abs(freq[j] - baseline) <= 5000
+        ):
+            freq[start:j] = np.nan
+            amplitude[start:j] = np.nan
 
-            while (
-                j < len(freq)
-                and j - start <= 4
-                and np.isfinite(freq[j])
-                and abs(freq[j] - baseline) > 5000
-            ):
-                j += 1
+        i = max(j, i + 1)
 
-            if (
-                j < len(freq)
-                and j - start <= 4
-                and np.isfinite(freq[j])
-                and abs(freq[j] - baseline) <= 5000
-            ):
-                freq[start:j] = np.nan
-                amplitude[start:j] = np.nan
-
-            i = max(j, i + 1)
-
-        cleaned.append((freq, amplitude))
-
-    bottom_freq, bottom_amplitude = cleaned[0]
+    bottom_freq, bottom_amplitude = freq, amplitude
 
     # Remove bottom points that actually belong to the top trajectory
     bottom_is_top = (
@@ -1233,21 +880,7 @@ def get_dual_freq_traj(
     bottom_freq[bottom_is_top] = np.nan
     bottom_amplitude[bottom_is_top] = np.nan
 
-    # Remove short downward excursions that quickly return
-    changes = np.diff(bottom_freq)
-
-    drops = np.where(changes < -10000)[0] + 1
-    rises = np.where(changes > 10000)[0] + 1
-
-    for start in drops:
-        possible_ends = rises[
-            (rises > start) & (rises - start <= 6)
-        ]
-
-        if len(possible_ends):
-            end = possible_ends[0]
-            bottom_freq[start:end] = np.nan
-            bottom_amplitude[start:end] = np.nan
+    _remove_downward_excursions(bottom_freq, bottom_amplitude, 6)
 
     bottom_active = np.isfinite(bottom_freq)
     top_active = np.isfinite(top_freq)
@@ -1262,24 +895,28 @@ def get_dual_freq_traj(
         top_active,
     )
 
-#CSV version
-def export_mft_csv(audio_files, output_file):
-    rows = []
+def _remove_downward_excursions(freq, amplitude, max_frames):
+    changes = np.diff(freq)
+    drops = np.flatnonzero(changes < -10000) + 1
+    rises = np.flatnonzero(changes > 10000) + 1
+    for start in drops:
+        ends = rises[(rises > start) & (rises - start <= max_frames)]
+        if ends.size:
+            end = ends[0]
+            freq[start:end] = np.nan
+            amplitude[start:end] = np.nan
 
-    for audio_path in audio_files:
-        features = extract_usv_features(audio_path)
 
-        if features is not None:
-            rows.append(features)
+def _masked_contour(times, freq, amplitude, active):
+    times = times[active]
+    return {
+        "time_s": times,
+        "frequency_hz": freq[active],
+        "amplitude": amplitude[active],
+        "duration_s": times[-1] - times[0],
+    }
 
-    df = pd.DataFrame(rows)
 
-    Path(output_file).parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(output_file, index=False)
-
-    return output_file
-
-#Pickle version
 def export_dual_mft_pickle(audio_files, output_file):
     contours = {}
     for audio_path in audio_files:
@@ -1296,30 +933,11 @@ def export_dual_mft_pickle(audio_files, output_file):
         if np.sum(bottom_active) < 2:
             continue
 
-        bottom_times = times[bottom_active]
-        bottom_data = {
-            "time_s": bottom_times,
-            "frequency_hz": bottom_freq[bottom_active],
-            "amplitude": bottom_amplitude[bottom_active],
-            "duration_s": bottom_times[-1] - bottom_times[0],
-        }
-
         has_top = np.sum(top_active) >= 2
-        top_data = None
-        if has_top:
-            top_times = times[top_active]
-
-            top_data = {
-                "time_s": top_times,
-                "frequency_hz": top_freq[top_active],
-                "amplitude": top_amplitude[top_active],
-                "duration_s": top_times[-1] - top_times[0],
-            }
-
         contours[Path(audio_path).stem] = {
             "has_multiple_ridges": has_top,
-            "bottom_or_main": bottom_data,
-            "top": top_data,
+            "bottom_or_main": _masked_contour(times, bottom_freq, bottom_amplitude, bottom_active),
+            "top": _masked_contour(times, top_freq, top_amplitude, top_active) if has_top else None,
         }
     Path(output_file).parent.mkdir(
         parents=True,
