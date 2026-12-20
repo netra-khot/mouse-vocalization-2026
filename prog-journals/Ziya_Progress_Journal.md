@@ -11,6 +11,9 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 19, 2026
+**Duration: **
+
 ## Dec 5, 2026
 **Duration: 1 hr**
 - wrote notes from the 12/4 call

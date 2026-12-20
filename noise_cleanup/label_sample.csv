@@ -1,151 +1,301 @@
 file,sample_group,label
-DBA_9857_1084,not flagged,
-DBA_3240_144,not flagged,
-DBA_3170_1656,flagged,
-DBA_3070_535,not flagged,
-DBA_9858_668,flagged,
-DBA_3168_125,not flagged,
-DBA_3249_1039,flagged,
-DBA_3171_184,not flagged,
-DBA_9863_1113,not flagged,
-DBA_9859_1374,not flagged,
-DBA_3244_684,not flagged,
-DBA_3171_742,not flagged,
-DBA_3240_956,not flagged,
-DBA_3070_606,not flagged,
-DBA_3171_33,not flagged,
-DBA_3243_525,flagged,
-DBA_3171_434,not flagged,
-DBA_3249_245,not flagged,
-DBA_9858_576,flagged,
-DBA_9858_293,flagged,
-DBA_9858_24,not flagged,
-DBA_3171_148,not flagged,
-DBA_9858_550,flagged,
-DBA_9856_759,flagged,
-DBA_3240_451,not flagged,
-DBA_3171_1193,flagged,
-DBA_3168_362,flagged,
-DBA_3244_476,not flagged,
-DBA_9863_1530,not flagged,
-DBA_3171_1517,flagged,
-DBA_9858_468,not flagged,
-DBA_3171_350,not flagged,
-DBA_9859_1265,flagged,
-DBA_3243_398,not flagged,
-DBA_3170_704,not flagged,
-DBA_9856_222,not flagged,
-DBA_3249_890,flagged,
-DBA_3244_475,not flagged,
-DBA_9856_412,not flagged,
-DBA_3070_276,not flagged,
-DBA_9859_353,not flagged,
-DBA_3170_1977,flagged,
-DBA_3240_851,not flagged,
-DBA_9857_39,flagged,
-DBA_3241_1275,flagged,
-DBA_3170_1668,not flagged,
-DBA_9859_590,not flagged,
-DBA_3172_48,not flagged,
-DBA_3171_1108,not flagged,
-DBA_3074_278,not flagged,
-DBA_3249_718,not flagged,
-DBA_9857_415,not flagged,
-DBA_9859_40,not flagged,
-DBA_3172_179,not flagged,
-DBA_3243_147,not flagged,
-DBA_3249_520,not flagged,
-DBA_3241_37,not flagged,
-DBA_3170_181,not flagged,
-DBA_3248_53,not flagged,
-DBA_3170_562,not flagged,
-DBA_9859_817,not flagged,
-DBA_3241_304,flagged,
-DBA_3074_372,not flagged,
-DBA_3074_32,not flagged,
-DBA_3170_1153,not flagged,
-DBA_9859_1221,not flagged,
-DBA_3170_638,not flagged,
-DBA_3248_98,not flagged,
-DBA_9856_794,flagged,
-DBA_9858_1105,flagged,
-DBA_9863_1354,not flagged,
-DBA_3171_787,not flagged,
-DBA_3243_957,flagged,
-DBA_3249_267,flagged,
-DBA_9857_859,not flagged,
-DBA_3168_680,flagged,
-DBA_3170_1418,not flagged,
-DBA_3168_360,not flagged,
-DBA_3171_756,flagged,
-DBA_3168_662,not flagged,
-DBA_3243_592,not flagged,
-DBA_3241_1143,not flagged,
-DBA_9857_533,flagged,
-DBA_3246_574,not flagged,
-DBA_3245_155,not flagged,
-DBA_9863_226,not flagged,
-DBA_9859_1021,not flagged,
-DBA_3249_67,flagged,
-DBA_3243_892,flagged,
-DBA_3074_600,not flagged,
-DBA_9863_1125,not flagged,
-DBA_9858_559,flagged,
-DBA_3240_460,not flagged,
-DBA_9857_374,flagged,
-DBA_3070_393,not flagged,
-DBA_3246_507,not flagged,
-DBA_3249_503,flagged,
-DBA_3171_23,flagged,
-DBA_3243_231,not flagged,
-DBA_3172_1184,flagged,
-DBA_9857_561,flagged,
-DBA_9859_865,flagged,
-DBA_3248_106,not flagged,
-DBA_3243_879,not flagged,
-DBA_3245_704,not flagged,
-DBA_3172_246,flagged,
-DBA_3171_1018,flagged,
-DBA_3240_377,flagged,
-DBA_9856_534,not flagged,
-DBA_3241_892,not flagged,
-DBA_3074_14,flagged,
-DBA_9858_281,flagged,
-DBA_3171_708,not flagged,
-DBA_3172_1189,flagged,
-DBA_3171_310,not flagged,
-DBA_3070_279,not flagged,
-DBA_9859_1106,not flagged,
-DBA_3245_575,not flagged,
-DBA_3168_113,flagged,
-DBA_3172_521,not flagged,
-DBA_9858_40,flagged,
-DBA_9863_1679,not flagged,
-DBA_3243_845,flagged,
-DBA_3247_998,flagged,
-DBA_9856_781,not flagged,
-DBA_3171_1436,flagged,
-DBA_3170_1036,not flagged,
-DBA_3241_835,not flagged,
-DBA_3070_17,not flagged,
-DBA_3170_502,not flagged,
-DBA_3172_840,not flagged,
-DBA_3247_780,not flagged,
-DBA_3240_1055,not flagged,
-DBA_9859_1321,not flagged,
-DBA_9857_1176,flagged,
-DBA_3170_120,not flagged,
-DBA_3171_625,not flagged,
-DBA_3240_60,not flagged,
-DBA_3171_1405,flagged,
-DBA_3241_1008,not flagged,
-DBA_9863_1601,not flagged,
-DBA_9859_330,not flagged,
-DBA_3168_192,not flagged,
-DBA_3171_1196,flagged,
-DBA_3248_49,flagged,
-DBA_3074_166,flagged,
-DBA_9856_270,not flagged,
-DBA_3171_603,not flagged,
-DBA_3248_628,not flagged,
-DBA_3249_677,flagged,
+DBA_9857_1084,not flagged,h
+DBA_3240_144,not flagged,h
+DBA_3170_1656,flagged,p
+DBA_3070_535,not flagged,p
+DBA_9858_668,flagged,p
+DBA_3168_125,not flagged,h
+DBA_3249_1039,flagged,p
+DBA_3171_184,not flagged,h
+DBA_9863_1113,not flagged,h
+DBA_9859_1374,not flagged,h
+DBA_3244_684,not flagged,h
+DBA_3171_742,not flagged,h
+DBA_3240_956,not flagged,h
+DBA_3070_606,not flagged,p
+DBA_3171_33,not flagged,h
+DBA_3243_525,flagged,p
+DBA_3171_434,not flagged,h
+DBA_3249_245,not flagged,p
+DBA_9858_576,flagged,p
+DBA_9858_293,flagged,p
+DBA_9858_24,not flagged,h
+DBA_3171_148,not flagged,h
+DBA_9858_550,flagged,p
+DBA_9856_759,flagged,p
+DBA_3240_451,not flagged,h
+DBA_3171_1193,flagged,h
+DBA_3168_362,flagged,p
+DBA_3244_476,not flagged,h
+DBA_9863_1530,not flagged,h
+DBA_3171_1517,flagged,p
+DBA_9858_468,not flagged,h
+DBA_3171_350,not flagged,h
+DBA_9859_1265,flagged,p
+DBA_3243_398,not flagged,h
+DBA_3170_704,not flagged,h
+DBA_9856_222,not flagged,h
+DBA_3249_890,flagged,p
+DBA_3244_475,not flagged,h
+DBA_9856_412,not flagged,h
+DBA_3070_276,not flagged,h
+DBA_9859_353,not flagged,h
+DBA_3170_1977,flagged,p
+DBA_3240_851,not flagged,h
+DBA_9857_39,flagged,p
+DBA_3241_1275,flagged,p
+DBA_3170_1668,not flagged,h
+DBA_9859_590,not flagged,h
+DBA_3172_48,not flagged,p
+DBA_3171_1108,not flagged,p
+DBA_3074_278,not flagged,h
+DBA_3249_718,not flagged,h
+DBA_9857_415,not flagged,h
+DBA_9859_40,not flagged,h
+DBA_3172_179,not flagged,h
+DBA_3243_147,not flagged,h
+DBA_3249_520,not flagged,u
+DBA_3241_37,not flagged,h
+DBA_3170_181,not flagged,h
+DBA_3248_53,not flagged,h
+DBA_3170_562,not flagged,h
+DBA_9859_817,not flagged,h
+DBA_3241_304,flagged,h
+DBA_3074_372,not flagged,h
+DBA_3074_32,not flagged,h
+DBA_3170_1153,not flagged,p
+DBA_9859_1221,not flagged,h
+DBA_3170_638,not flagged,h
+DBA_3248_98,not flagged,h
+DBA_9856_794,flagged,p
+DBA_9858_1105,flagged,p
+DBA_9863_1354,not flagged,h
+DBA_3171_787,not flagged,h
+DBA_3243_957,flagged,p
+DBA_3249_267,flagged,p
+DBA_9857_859,not flagged,p
+DBA_3168_680,flagged,p
+DBA_3170_1418,not flagged,p
+DBA_3168_360,not flagged,h
+DBA_3171_756,flagged,p
+DBA_3168_662,not flagged,h
+DBA_3243_592,not flagged,h
+DBA_3241_1143,not flagged,h
+DBA_9857_533,flagged,p
+DBA_3246_574,not flagged,p
+DBA_3245_155,not flagged,h
+DBA_9863_226,not flagged,h
+DBA_9859_1021,not flagged,h
+DBA_3249_67,flagged,p
+DBA_3243_892,flagged,p
+DBA_3074_600,not flagged,p
+DBA_9863_1125,not flagged,p
+DBA_9858_559,flagged,m
+DBA_3240_460,not flagged,h
+DBA_9857_374,flagged,p
+DBA_3070_393,not flagged,h
+DBA_3246_507,not flagged,h
+DBA_3249_503,flagged,u
+DBA_3171_23,flagged,p
+DBA_3243_231,not flagged,h
+DBA_3172_1184,flagged,p
+DBA_9857_561,flagged,p
+DBA_9859_865,flagged,p
+DBA_3248_106,not flagged,h
+DBA_3243_879,not flagged,p
+DBA_3245_704,not flagged,h
+DBA_3172_246,flagged,p
+DBA_3171_1018,flagged,p
+DBA_3240_377,flagged,p
+DBA_9856_534,not flagged,h
+DBA_3241_892,not flagged,n
+DBA_3074_14,flagged,u
+DBA_9858_281,flagged,p
+DBA_3171_708,not flagged,h
+DBA_3172_1189,flagged,p
+DBA_3171_310,not flagged,h
+DBA_3070_279,not flagged,h
+DBA_9859_1106,not flagged,h
+DBA_3245_575,not flagged,h
+DBA_3168_113,flagged,p
+DBA_3172_521,not flagged,h
+DBA_9858_40,flagged,p
+DBA_9863_1679,not flagged,p
+DBA_3243_845,flagged,p
+DBA_3247_998,flagged,p
+DBA_9856_781,not flagged,p
+DBA_3171_1436,flagged,p
+DBA_3170_1036,not flagged,h
+DBA_3241_835,not flagged,h
+DBA_3070_17,not flagged,h
+DBA_3170_502,not flagged,h
+DBA_3172_840,not flagged,h
+DBA_3247_780,not flagged,h
+DBA_3240_1055,not flagged,h
+DBA_9859_1321,not flagged,p
+DBA_9857_1176,flagged,p
+DBA_3170_120,not flagged,h
+DBA_3171_625,not flagged,h
+DBA_3240_60,not flagged,h
+DBA_3171_1405,flagged,p
+DBA_3241_1008,not flagged,h
+DBA_9863_1601,not flagged,p
+DBA_9859_330,not flagged,h
+DBA_3168_192,not flagged,h
+DBA_3171_1196,flagged,p
+DBA_3248_49,flagged,p
+DBA_3074_166,flagged,p
+DBA_9856_270,not flagged,h
+DBA_3171_603,not flagged,h
+DBA_3248_628,not flagged,h
+DBA_3249_677,flagged,p
+DBA_9859_1160,flagged,
+DBA_3170_184,not flagged,
+DBA_9857_65,not flagged,
+DBA_3172_214,flagged,
+DBA_3074_169,not flagged,
+DBA_3168_409,not flagged,
+DBA_3243_55,not flagged,
+DBA_9858_17,not flagged,
+DBA_3249_1042,not flagged,
+DBA_9857_769,not flagged,
+DBA_3171_104,not flagged,
+DBA_9858_563,flagged,
+DBA_9863_1382,not flagged,
+DBA_3070_61,not flagged,
+DBA_9856_635,not flagged,
+DBA_3070_603,not flagged,
+DBA_9856_493,not flagged,
+DBA_3241_493,not flagged,
+DBA_9859_897,not flagged,
+DBA_3241_325,not flagged,
+DBA_3170_227,not flagged,
+DBA_3240_265,not flagged,
+DBA_9859_67,not flagged,
+DBA_3246_267,not flagged,
+DBA_9859_1348,not flagged,
+DBA_3171_649,not flagged,
+DBA_3171_1242,not flagged,
+DBA_3247_759,flagged,
+DBA_3171_195,not flagged,
+DBA_3241_719,not flagged,
+DBA_3171_897,not flagged,
+DBA_3171_347,not flagged,
+DBA_3249_834,not flagged,
+DBA_9859_83,not flagged,
+DBA_3244_351,not flagged,
+DBA_3249_811,not flagged,
+DBA_3247_99,not flagged,
+DBA_3241_430,not flagged,
+DBA_9863_1607,not flagged,
+DBA_3240_118,not flagged,
+DBA_3241_91,not flagged,
+DBA_3172_339,flagged,
+DBA_9857_223,not flagged,
+DBA_3249_203,not flagged,
+DBA_3246_718,not flagged,
+DBA_9863_722,not flagged,
+DBA_3172_734,flagged,
+DBA_3244_483,flagged,
+DBA_9857_498,not flagged,
+DBA_3172_615,not flagged,
+DBA_3168_127,not flagged,
+DBA_3171_120,not flagged,
+DBA_3249_564,not flagged,
+DBA_9859_1261,not flagged,
+DBA_9859_452,not flagged,
+DBA_3170_390,not flagged,
+DBA_9863_511,not flagged,
+DBA_3170_715,not flagged,
+DBA_3240_742,not flagged,
+DBA_3170_590,not flagged,
+DBA_9857_340,flagged,
+DBA_3243_320,not flagged,
+DBA_9863_1424,not flagged,
+DBA_3171_1662,flagged,
+DBA_3172_824,flagged,
+DBA_9857_291,not flagged,
+DBA_3171_966,flagged,
+DBA_3240_633,not flagged,
+DBA_9863_1531,not flagged,
+DBA_3243_183,not flagged,
+DBA_3170_1764,not flagged,
+DBA_3171_1503,not flagged,
+DBA_9856_155,not flagged,
+DBA_3249_817,not flagged,
+DBA_3249_362,not flagged,
+DBA_3170_1278,not flagged,
+DBA_3168_263,not flagged,
+DBA_3249_710,not flagged,
+DBA_9863_112,not flagged,
+DBA_3170_402,not flagged,
+DBA_3243_560,flagged,
+DBA_3240_143,not flagged,
+DBA_3248_115,not flagged,
+DBA_3074_343,not flagged,
+DBA_3248_542,not flagged,
+DBA_3248_591,not flagged,
+DBA_3247_439,not flagged,
+DBA_3074_639,not flagged,
+DBA_9863_554,not flagged,
+DBA_3243_266,not flagged,
+DBA_9858_656,not flagged,
+DBA_9856_741,flagged,
+DBA_9859_1026,not flagged,
+DBA_3170_737,not flagged,
+DBA_3170_453,not flagged,
+DBA_9859_79,not flagged,
+DBA_3249_1148,not flagged,
+DBA_9858_875,not flagged,
+DBA_3168_162,not flagged,
+DBA_3245_706,not flagged,
+DBA_3245_656,flagged,
+DBA_3172_417,not flagged,
+DBA_3170_684,not flagged,
+DBA_3172_651,not flagged,
+DBA_3241_942,not flagged,
+DBA_3247_702,not flagged,
+DBA_9858_351,not flagged,
+DBA_3249_380,not flagged,
+DBA_3246_390,not flagged,
+DBA_9856_49,not flagged,
+DBA_3248_327,not flagged,
+DBA_9857_1068,not flagged,
+DBA_3245_298,not flagged,
+DBA_3240_1024,not flagged,
+DBA_3240_598,not flagged,
+DBA_9859_858,flagged,
+DBA_3170_306,not flagged,
+DBA_3170_1299,not flagged,
+DBA_9863_506,not flagged,
+DBA_3074_670,not flagged,
+DBA_3172_581,not flagged,
+DBA_3170_1007,not flagged,
+DBA_9863_1209,flagged,
+DBA_9856_320,not flagged,
+DBA_3248_237,flagged,
+DBA_3170_495,not flagged,
+DBA_3172_566,not flagged,
+DBA_3241_379,flagged,
+DBA_9856_586,flagged,
+DBA_3244_546,not flagged,
+DBA_9857_1115,not flagged,
+DBA_3172_1032,not flagged,
+DBA_9863_1265,not flagged,
+DBA_9858_659,flagged,
+DBA_3172_74,not flagged,
+DBA_9863_835,not flagged,
+DBA_9863_333,not flagged,
+DBA_9859_1250,not flagged,
+DBA_3247_909,not flagged,
+DBA_3240_653,not flagged,
+DBA_3248_24,not flagged,
+DBA_3240_585,not flagged,
+DBA_9863_1599,not flagged,
+DBA_9863_1504,not flagged,
+DBA_3249_1036,not flagged,
+DBA_3245_85,not flagged,
+DBA_9863_769,not flagged,
+DBA_9858_19,not flagged,
+DBA_9859_992,not flagged,
+DBA_3170_643,not flagged,
