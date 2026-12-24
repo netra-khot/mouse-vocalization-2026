@@ -12,7 +12,7 @@
 - Could probably add best model saving/tracking @ sm pt
 
 ## Dec 23, 2026
-**Duration: **
+**Duration: 3 hrs**
 - Goal: Remove the leading background cllick that the tracker kept latching on to at the start of calls (the "p-status" problem) so the jump + mode analysis run on cleaner data
 - Labelled 50 more calls, so 350 labelled total, 336 usable after dropping the 'unsure' calls (108 were p-status)
     - Also checked by eye that the trim covers the whole click
