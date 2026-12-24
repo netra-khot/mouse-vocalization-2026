@@ -30,6 +30,24 @@
     - Calls w/ at least one jump went 610 -> 306
     - No call gained a jump (which is what you'd expect from a trimmer)
     - Saved as jump_removed_trimmed.csv
+- Started a new mode analysis on the trimmed data (ole mode_normalization.ipynb is all pre-trim calls)
+    - Click was distorting a lot, first jumps going up went 379 -> 61 and the 41 kHz spike is all gone!!!
+    - Down jumps barely changed (~77 -> ~50 khz), so those were like real
+    - Gapped share of up jumps went 62% -> 26% so the 41 kHz exclusion and gap rule aren't needed anymore
+    - Later jumps almost always reverse direction (93% after a down jump go up), so calls bounce btwn levels
+- Stretch levels havea clear lower bump near 48 kHz, upper side is a broad, BIC slightly prefers 2 clusters over 3
+- mode number idea (lower level / jump size) doesn't cluster on whole numbers (34% vs 40% by chance), upper/lower ratio peaks near 1.65
+- Lower/default fits ~74% of jumps overall, 86% when the upper level is under 80 kHz but only ~35% when it's 80+
+    - Looked at spectrograms of the high ones, mostly clean steps between ridges, one looked like the tracker switching between harmonics (~47, 70, 94 kHz)
+    - Down jumps starting at 80+ land all over 46-72 kHz (not at 48), so 3 levels seems to fit better than 2
+    - Working picture is low ~48, default ~55-72, high ~80-95, low <-> default is 57% of jumps, high is involved in 35%
+    - Depends on my cutoffs (58 and 78 kHz) so need to rerun w/ other cutoffs before telling Dr. Tripp
+- Next
+    - Rerun the low/default/high table w/ other cutoffs (high at 76, 80, 82)
+    - Check if the harmonic-looking jumps (ratio near 2) are the tracker switching
+    - Update Dr. Tripp w/ new jump counts (879 -> 519) + the 3 level picture, and say the earlier direction finding was mostly the click
+    - Label ~100 fresh random calls as a test set for the trimmer
+    - Clean up noise_cleanup folder + fix the commits in the wrong repo
 
 ## Dec 22, 2026
 **Duration: 1 hr**
