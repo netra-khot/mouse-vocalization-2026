@@ -11,8 +11,12 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
-## Dec 22, 2026
+## Dec 23, 2026
 **Duration: **
+
+
+## Dec 22, 2026
+**Duration: 1 hr**
 - Labelled 300 spectrograms
 - Saved to label_sample.csv
 - Performed statistical analysis on the 300 labelled spectrograms
