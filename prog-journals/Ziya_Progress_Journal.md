@@ -13,7 +13,23 @@
 
 ## Dec 23, 2026
 **Duration: **
-
+- Goal: Remove the leading background cllick that the tracker kept latching on to at the start of calls (the "p-status" problem) so the jump + mode analysis run on cleaner data
+- Labelled 50 more calls, so 350 labelled total, 336 usable after dropping the 'unsure' calls (108 were p-status)
+    - Also checked by eye that the trim covers the whole click
+- Old hand-made rules topped out at ~76% of p calls resolved, and the lower step threshold made wrong trims that cut real call starts or real jumps
+    - Started over w/ stats instead of like a hand-made algorithm
+- New method: Find the biggest step in thefirst 25 frames, compute features around it, logistic regression decides if the stretch before it is a click
+    - Best clues were low start pitch, click far from where the call's own path would put it, big step, flat + quiet first stretch
+    - Cross validated on the random 300 (weighted) it caught ~86%of p calls, trimed when needed 91% of the time, handled 95% of calls correctly
+        - uhh a little optimistic bc we handpicked the best features + cutoffs based on the labelled 350 set, but it's the best we can do w/o labelling all 2228 calls lol
+- Made trimmer.py (reusable) & saved the model as trimmer-mdoel.json
+- Ran it on the 2228 calls, trimmed 440 (~20%), median 5 frames, ~1.2% of all frames removed
+- Rebuilt the jump detection + de-jumping from scratch
+- Reran jumps on the trimmed data
+    - Total jumps went 878 -> 519
+    - Calls w/ at least one jump went 610 -> 306
+    - No call gained a jump (which is what you'd expect from a trimmer)
+    - Saved as jump_removed_trimmed.csv
 
 ## Dec 22, 2026
 **Duration: 1 hr**
