@@ -47,7 +47,7 @@ def run(n):
             if ok.sum() >= 2:
                 parts.append(pd.DataFrame({"file": name, "time_s": np.asarray(t["time_s"])[ok],
                                            "frequency_raw_hz": f[ok], "amplitude": np.asarray(t["amplitude"])[ok]}))
-    out_csv = ROOT / "noise_cleanup" / f"new_tracks_raw_{n}.csv"
+    out_csv = OUT / f"raw_{n}.csv"
     pd.concat(parts, ignore_index=True).to_csv(out_csv, index=False)
     print("wrote", out_csv, "with", len(parts), "calls")
 
