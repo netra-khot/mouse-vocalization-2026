@@ -37,3 +37,6 @@ env/
 ENV/
 config.py
 .vscode/
+
+# more specific files
+jump_analysis/all_jumps_tracked/raw_*.csv # its massive lol
