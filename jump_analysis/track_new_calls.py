@@ -4,7 +4,7 @@ import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "data_prep"))
-import jump_analysis.remove_jumps as rj
+import remove_jumps as rj
 
 OUT = ROOT / "jump_analysis" / "all_jumps_tracked"
 CHUNK, SEED = 500, 0
