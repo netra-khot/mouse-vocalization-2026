@@ -40,3 +40,4 @@ config.py
 
 # more specific files
 jump_analysis/all_jumps_tracked/raw_*.csv # its massive lol
+jump_analysis/all_jumps_tracked/
