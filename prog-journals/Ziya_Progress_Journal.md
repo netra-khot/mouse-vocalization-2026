@@ -12,7 +12,7 @@
 - Could probably add best model saving/tracking @ sm pt
 
 ## Dec 25, 2026
-**Duration: **
+**Duration: 1 hr 10 min**
 - Jumps on the big set
     - 4,530 jumps in 2,725 calls (13.6%, test was 13.7%)
     - 3,360 usable (both stretches 10+ frames, step over 3 kHz), 163 harmonic flips (4.9%) taken out, 3,197 left
@@ -43,12 +43,12 @@
     - Possible fixes for later (divide harmonic flips by 2, anchor on the first stretch of 10+ frames) only touch ~2 to 3% of calls so skipping for now
 - Cleaned up noise_cleanup (deleted the old label backups), still need to check whether data_prep/leadin_trim is ours before deleting
 - Oops pushed the big all_jumps_tracked csvs to Netra's repo by accident, need to untrack them + add to .gitignore
-- Next
-    - Email Dr. Tripp when he's back from break (draft exists, needs the big set numbers, the two edge ratio peaks, and no separate mode normalization step)
-    - Message Netra about the big set (share on Drive, too big for email)
-    - Fix the git mishap and check if the leadin_trim PNGs were supposed to be deleted
-    - Label ~100 fresh random training calls as a held out test for the trimmer
-    - Figure out why low to high is 13% on the big set
+- Tested the trimmer on 99 fresh random training calls (labeled blind, not used for tuning)
+    - Caught 23 of 24 click calls (96%), 23 of 25 trims were needed (92%), handled 97% correctly overall
+    - Cut 2 of 75 good calls (3%), both small cuts (8 and 3 frames) that don't create jumps
+    - Only miss was DBA_9857_1033 (session 9857, high pitched leading bursts, known weak spot)
+    - Only ~24 click calls so the ranges are wide (catch rate 80 to 99%), but nothing suggests the earlier 95% was inflated
+    - Noticed the tracker draws straight lines through empty noise at the start of some calls, that's a tracker thing and not the trimmer, maybe ask Netra later
 
 ## Dec 24, 2026 (merry christmas eve guys!)
 **Duration: 3 hrs**
