@@ -13,13 +13,81 @@
 
 ## Dec 25, 2026
 **Duration: **
-- 
+- Jumps on the big set
+    - 4,530 jumps in 2,725 calls (13.6%, test was 13.7%)
+    - 3,360 usable (both stretches 10+ frames, step over 3 kHz), 163 harmonic flips (4.9%) taken out, 3,197 left
+    - Low/default/high table replicates the test set (low to default 80%, default to low 70%, default to default 11%, high to low 52%, high to default 43%)
+    - Low to high is 13% here vs 5% on test, no idea why yet
+- Stretch levels on the big set
+    - BIC says 2 clusters is a big gain (centers ~48 and ~73) and 3+ barely helps
+    - Histogram has a sharp bump at 48 and one broad hump from ~60 to 85, so the upper side still isn't clearly its own mode(s)
+- Did a massive mode stats cell (levels, sizes, ratios, positions, amplitude, sessions)
+    - Mode number (lower level / jump size) still doesn't cluster on whole numbers (37.9% vs 38.9% by chance, 3,197 jumps)
+    - Edge ratio (upper/lower right at the jump) has two peaks, ~1.65 and ~1.2 to 1.3, w/ a valley near 1.45
+    - Ratio of stretch medians is one broad bump around 1.45
+    - Session explains ~25% of the variance in levels (9857, 3245, 3168 have lower levels ~58 to 67 vs ~43 to 53 for most)
+- Tested 19 curve shapes for upper level vs lower level (linear to quintic, log, sqrt, power, exp, logistic, piecewise, etc) w/ cross validation
+    - They all land w/in ~0.1 kHz of each other (6.26 to 6.34 kHz error) and a flexible model does no better, so the shape doesn't matter
+    - Roughly upper = 40 + 0.67 x lower
+    - A constant ratio is worse than just guessing the average and a fixed gap is worse than the line
+    - ~6 kHz of spread is left no matter what, and it holds up w/ whole sessions held out
+- How calls move
+    - 94% start in the upper level (median 74), calls w/ no jumps sit in one hump ~67
+    - Down jumps happen ~30% thru the call and up jumps ~67%
+    - Lower stretches are flatter and longer than upper ones
+    - 97.5% of consecutive jumps reverse direction, but calls don't return to the same level (no better than chance)
+    - Amplitude dips at the jump (edges ~26% quieter) and is ~1.6x louder right after an up jump
+- Compared baselines of calls w/ and w/o jumps
+    - No jump calls median 67.6 kHz (SD 7.1), dejumped calls anchored on the first stretch median 76.6 (SD 11.4), anchoring on the highest stretch gets SD 9.2
+    - Decision, no separate mode normalization step. Normalizing to the lower mode would put jump calls ~20 kHz away from the 87% of calls w/ no jumps, and dejumping already puts calls on their first (upper) stretch, so just use the dejumped trajectories as targets
+    - Possible fixes for later (divide harmonic flips by 2, anchor on the first stretch of 10+ frames) only touch ~2 to 3% of calls so skipping for now
+- Cleaned up noise_cleanup (deleted the old label backups), still need to check whether data_prep/leadin_trim is ours before deleting
+- Oops pushed the big all_jumps_tracked csvs to Netra's repo by accident, need to untrack them + add to .gitignore
+- Next
+    - Email Dr. Tripp when he's back from break (draft exists, needs the big set numbers, the two edge ratio peaks, and no separate mode normalization step)
+    - Message Netra about the big set (share on Drive, too big for email)
+    - Fix the git mishap and check if the leadin_trim PNGs were supposed to be deleted
+    - Label ~100 fresh random training calls as a held out test for the trimmer
+    - Figure out why low to high is 13% on the big set
 
 ## Dec 24, 2026 (merry christmas eve guys!)
 **Duration: 3 hrs**
+- Reran the low/default/high table w/ other cutoffs (low 56 to 60, high 74 to 84)
+    - Share of jumps involving high falls steadily from ~52% to ~14% as the high cutoff goes up, and where high lands depends on the cutoff
+    - So "3 levels fit better than 2" was too strong, walking that back. Lower mode ~48 is solid, upper side is an open question (separate high mode vs default just going higher)
+    - Also wrong that high to low jumps would be rare, they're about half of the jumps starting high
 - 21 of 400 jumps (5%) look like the tracker flipping to the 2nd harmonic (upper ~2x lower)
     - Checked 12 on spectrograms, all had two ridges at once
+    - Mostly in sessions 3171, 3172, 3249, 3247
     - Saved list as harmonic_flip_jumps.csv, will leave them out of the mode stats
+- Added a rule that both stretches have to be 10+ frames, which dropped 119 jumps
+    - 46 end of call blips, 36 in the middle, 37 at the start (median first stretch ~77 kHz)
+    - Looked at spectrograms and some of them could be legit, so not totally sure they're tracker glitches
+    - 373 usable jumps left after dropping the flips too
+- Transition table on the 373, low to default 86%, default to low 70%, default to default 12%
+- Decided not to email Dr. Tripp yet since he's on break
+- Decided to go for a way bigger sample (all the training calls) since 2228 calls is too small
+
+## Dec 24, 2026 (merry christmas eve guys!)
+**Duration: 3 hrs**
+- Decided to expand all the training calls (we're not even close to diminishing returns), so the 2228 test call stay untouched for the final check
+- Wrote track_new_calls.py (in jump_analysis) and ran the tracker on all 20,265 DBA training files, ~40 min
+- Trimmer transfers, it trimmed 3,859 of 20,107 calls (19.2%, median 5 frames) vs 19.7% on the test calls
+- Reran the low/default/high table w/ other cutoffs (low 56 to 60, high 74 to 84)
+    - Share of jumps involving high falls steadily from ~52% to ~14% as the high cutoff goes up, and where high lands depends on the cutoff
+    - So "3 levels fit better than 2" was too strong, walking that back. Lower mode ~48 is solid, upper side is an open question (separate high mode vs default just going higher)
+    - Also wrong that high to low jumps would be rare, they're about half of the jumps starting high
+- 21 of 400 jumps (5%) look like the tracker flipping to the 2nd harmonic (upper ~2x lower)
+    - Checked 12 on spectrograms, all had two ridges at once
+    - Mostly in sessions 3171, 3172, 3249, 3247
+    - Saved list as harmonic_flip_jumps.csv, will leave them out of the mode stats
+- Added a rule that both stretches have to be 10+ frames, which dropped 119 jumps
+    - 46 end of call blips, 36 in the middle, 37 at the start (median first stretch ~77 kHz)
+    - Looked at spectrograms and some of them could be legit, so not totally sure they're tracker glitches
+    - 373 usable jumps left after dropping the flips too
+- Transition table on the 373, low to default 86%, default to low 70%, default to default 12%
+- Decided not to email Dr. Tripp yet since he's on break
+- Decided to go for a way bigger sample (all the training calls) since 2228 calls is too small
 
 ## Dec 23, 2026
 **Duration: 3 hrs**
