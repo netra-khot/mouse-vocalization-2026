@@ -11,8 +11,12 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
-## Dec 24, 2026 (merry christmas eve guys!)
+## Dec 25, 2026
 **Duration: **
+- 
+
+## Dec 24, 2026 (merry christmas eve guys!)
+**Duration: 3 hrs**
 - 21 of 400 jumps (5%) look like the tracker flipping to the 2nd harmonic (upper ~2x lower)
     - Checked 12 on spectrograms, all had two ridges at once
     - Saved list as harmonic_flip_jumps.csv, will leave them out of the mode stats
