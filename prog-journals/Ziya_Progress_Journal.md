@@ -11,6 +11,30 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 27 (technically 28 because its like 12:25am)
+**Duration: 1.5 hrs**
+- Built 3 versions of every training trajectory (raw, trimmed, trimmed + dejumped), 20,107 calls resampled to 100 pts
+    - Dejumping is the same rule as Netra's (zero steps over 10 kHz, rebuild from the first frame), checked it matches her output
+    - Left out the 160 harmonic flip calls (~0.8%) since their dejumped targets aren't clean, should fix this (divide flipped stretches by 2) before the final test run
+- PCA comparison w/ 12 components (held out 20%, 3,989 calls, 518 jump calls)
+    - Jump calls went 3.128 (raw) to 2.921 (trimmed) to 0.572 kHz (dejumped)
+    - Non jump calls 0.630 to 0.423 to 0.412, so trimming alone helps normal calls too
+    - Components needed for 95% variance dropped from 7 to 3
+- Retrained the model on dejumped targets, same split and settings as a raw run (55 epochs, ~11.6 min each)
+    - Dejumped, held out error 0.399 kHz on all calls (PCA only 0.371), 0.544 on jump calls
+    - Raw, 0.917 on all calls and 2.864 on jump calls
+    - No overfitting, loss curve flattens by ~epoch 35
+    - Caveats, each version is scored against its own target (dejumped is simpler by construction), the gain bundles trimming w/ dejumping, and the dejumped model can't produce jumps at all
+- Why the new numbers are SO much better than the old tracker rows
+    - They're not comparable, the targets, the calls and the jump subset definition all changed
+    - Checked if the old "top 10% biggest step" jump subset explains it, it doesn't (raw model gets 3.10 on that subset vs 2.86 on detected jump calls, old rows were 4 to 5)
+    - So treating Dec 27 as a new setup and not comparing to the older rows
+- Next
+    - Run the cost of removing jumps check (score the dejumped model against the trimmed and raw targets)
+    - Try 15 to 20 PCA components
+    - Fix the harmonic flips and put those calls back in
+    - Dejump + resample the 2,228 test calls and evaluate once at the very end
+
 ## Dec 25, 2026
 **Duration: 1 hr 10 min**
 - Jumps on the big set
