@@ -11,6 +11,27 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 28
+**Duration: 1 hr**
+- Updated the model performance tracker (added a Val Loss column, filled in the two Dec 27 rows, old rows are not comparable to these)
+- Ran both models on the real test set ONCE, no changes after seeing it
+    - Tracked the 2,228 DBA test calls w/ the same tracker (2,251 files found, ~23 dropped by the same too few frames rule as training), trimmed 440 (19.7%, median cut 5 frames), 306 jump calls
+    - Left out 21 harmonic flip calls (0.9%) to match training, so 2,207 calls scored
+    - Dejumped model got 0.408 kHz on all calls (range 0.398 to 0.418), 0.566 on jump calls (0.533 to 0.599)
+    - Raw model got 0.962 on all calls, 3.053 on jump calls
+    - Held out slice was 0.399 / 0.544 (dejumped) and 0.917 / 2.864 (raw), so nothing was inflated and the ranking holds on test
+    - Harmonic flip calls only (21 calls, extra) were 0.700 dejumped vs 5.120 raw, but their dejumped targets are partly wrong so the 0.700 doesn't mean much
+    - Caveat, each model is scored against its own target, so the cost of removing jumps check is still needed
+- Checked the 13% low to high jumps on the big set (vs 5% on test)
+    - Edge ratios look like the other jumps (median 1.62 vs 1.61), only 22 of 138 are 1.8 or above so it's not mostly missed harmonics
+    - Session 3241 has 71 of the 138 (30% of its low starting jumps go to high vs 8% in other sessions)
+    - Test only has 6 low to high jumps total so 5% is noisy, 8% outside 3241 is within its range
+    - Mostly a session and small sample thing, no action needed
+- Ideas for later (nothing done yet)
+    - Duration as a model input or padding w/ zeros (Dr. Tripp's idea), need to check call lengths in train, val and test first
+    - Dr. Tripp wanted something with amplitude, need to search my call notes for what
+    - Train a trimmed only model (jumps kept) to separate trimming from dejumping
+
 ## Dec 27 (technically 28 because its like 12:25am)
 **Duration: 1.5 hrs**
 - Built 3 versions of every training trajectory (raw, trimmed, trimmed + dejumped), 20,107 calls resampled to 100 pts
