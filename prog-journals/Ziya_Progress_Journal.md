@@ -11,6 +11,10 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
+## Dec 29
+**Duration: 1.5 hrs**
+- Started slides for winter break updates
+
 ## Dec 28
 **Duration: 1 hr**
 - Updated the model performance tracker (added a Val Loss column, filled in the two Dec 27 rows, old rows are not comparable to these)
