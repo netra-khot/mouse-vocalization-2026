@@ -1,4 +1,10 @@
 # Netra's Progress Journal #
+## ENTRY 26+ &rarr;
+- i swear ive been working on this but im too lazy to update my journals
+- basically done a bunch of jump analysis and eventually jump removal implementation
+    - unfortnately / fortunately many of the jumps are due to some artifact that needs to be looked into
+        - it can't be human produced bc its 40 kHz --> maybe the mic quality or feedback or some underlying mouse harmonic or noise but anyway it needs to be removed
+
 ## ENTRY 25 &rarr; 11/05/26 (1.5 hrs)
 haven't tracked this in a while
 - based on ziya's work on the jump stats, it seems that the results may not be accurate bc of the jump tracker switching between modes when the actual usv doesn't reflect the same behavior

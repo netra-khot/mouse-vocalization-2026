@@ -5,7 +5,7 @@ import numpy as np
 import soundfile as sf
 import librosa
 from scipy.signal import butter, sosfiltfilt, find_peaks
-from scipy.ndimage import binary_closing, binary_dilation, binary_opening
+from scipy.ndimage import binary_closing, binary_dilation, binary_opening, median_filter
 import pandas as pd
 import pickle
 
@@ -80,15 +80,41 @@ def quick_spectrogram(sig, sr, n_fft=1024, hop_length=128):
     return librosa.amplitude_to_db(magnitude, ref=np.max), freqs, times
 
 
-def background_snr_db(magnitude, freqs, window_hz=20000):
-
-    from scipy.ndimage import median_filter
-
-    magnitude_db = 20 * np.log10(magnitude + 1e-12)
+def _spectral_background_db(magnitude_db, freqs, window_hz):
     bin_hz = float(np.median(np.diff(freqs))) if len(freqs) > 1 else 1.0
     size = max(3, int(round(window_hz / bin_hz)) | 1)  # odd number of bins
-    background = median_filter(magnitude_db, size=(size, 1), mode="nearest")
-    return magnitude_db - background
+    return median_filter(magnitude_db, size=(size, 1), mode="nearest")
+
+
+def background_snr_db(magnitude, freqs, window_hz=20000):
+    magnitude_db = 20 * np.log10(magnitude + 1e-12)
+    return magnitude_db - _spectral_background_db(magnitude_db, freqs, window_hz)
+
+
+def call_amplitude_trace(times, freqs, magnitude, active):
+    """Sum noise-corrected linear magnitudes over the USV band at each STFT frame.
+
+    Use the per-bin 95th percentile in the pre-call segment as the threshold.
+    If fewer than five unpadded pre-call frames are available, use a threshold
+    10 dB above the local spectral median (20 kHz neighborhood) in each frame.
+    Values are relative STFT magnitudes, suitable for within-call comparisons.
+    """
+    if len(freqs) < 2 or not len(times):
+        return np.zeros(len(times), dtype=float)
+
+    active_indices = np.flatnonzero(active)
+    onset = times[active_indices[0]] if active_indices.size else np.inf
+    half_window_s = 0.5 / np.median(np.diff(freqs))
+    pre_call = (times >= half_window_s) & (times + half_window_s <= onset)
+
+    if np.count_nonzero(pre_call) >= 5:
+        threshold = np.percentile(magnitude[:, pre_call], 95, axis=1, keepdims=True)
+    else:
+        magnitude_db = 20 * np.log10(magnitude + 1e-12)
+        background_db = _spectral_background_db(magnitude_db, freqs, window_hz=20000)
+        threshold = 10 ** ((background_db + 10) / 20)
+
+    return np.maximum(magnitude - threshold, 0).sum(axis=0)
 
 
 def track_ridge_tfridge_like(
@@ -104,7 +130,7 @@ def track_ridge_tfridge_like(
     n_times = magnitude.shape[1]
 
     freq_traj = np.full(n_times, np.nan, dtype=float)
-    amplitude_traj = np.full(n_times, np.nan, dtype=float) # initializing getting amplitude traj like what Dr. Tripp was talking abt
+    amplitude_traj = np.full(n_times, np.nan, dtype=float)  # Magnitude at the selected ridge bin.
 
     snr = None
     if min_snr_db is not None:
@@ -973,6 +999,8 @@ def _jump_removed_contours(audio_files, threshold, tracker="main", anchor="first
             "jump_times_s": times[jump_idx],
             "n_jumps": len(jump_idx),
         }
+        if "call_amplitude" in t:
+            contours[key]["call_amplitude"] = np.asarray(t["call_amplitude"])[keep]
     return contours
 
 
@@ -996,6 +1024,7 @@ def export_jump_removed_csv(audio_files, output_file, threshold, **kwargs):
             "frequency_raw_hz": c["frequency_raw_hz"],
             "amplitude": c["amplitude"],
             "is_jump": np.isin(c["time_s"], c["jump_times_s"]),
+            **({"call_amplitude": c["call_amplitude"]} if "call_amplitude" in c else {}),
         }) for key, c in contours.items()],
         ignore_index=True,
     )

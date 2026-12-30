@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from utils import extract_ridges
+from data_prep.utils import call_amplitude_trace, extract_ridges
 
 
 def remove_jumps(f, threshold):
@@ -69,8 +69,13 @@ def extract_tracks(wavs, tracker="main", min_good_frames=10, save_as="tracks_mai
             continue
         if np.isfinite(r[tracker]).sum() < min_good_frames:
             continue
-        tracks[Path(path).stem] = dict(file=str(path), time_s=r["times"], frequency_hz=r[tracker],
-                                       amplitude=r[tracker + "_amp"])
+        tracks[Path(path).stem] = {
+            "file": str(path),
+            "time_s": r["times"],
+            "frequency_hz": r[tracker],
+            "amplitude": r[tracker + "_amp"],
+            "call_amplitude": call_amplitude_trace(r["times"], r["freqs"], r["mag"], r["active"]),
+        }
         if (k + 1) % 1000 == 0:
             print(f"{k + 1}/{len(wavs)} files, {len(tracks)} calls kept")
     if save_as:
