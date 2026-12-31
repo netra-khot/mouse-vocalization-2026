@@ -59,12 +59,18 @@ def evaluate(trajectories, model, pca, scaler, batch_size=128, pca_dim=15):
     return sum(losses) / len(losses)
 
 def train(model, optimizer, train_trajectories, test_trajectories, pca,
-          scaler, epochs=55, batch_size=128, pca_dim=15, scheduler=None):
+          scaler, epochs=55, batch_size=128, pca_dim=15, scheduler=None,
+          patience=None, min_delta=0.001):
     """trains the controller. returns (train_losses, test_losses), one rmse in khz per epoch.
     hitting the stop button ends training early but you still get the losses so far.
     scheduler is optional (ReduceLROnPlateau), it gets stepped on the test loss every epoch.
-    batches go in the same order every epoch (no shuffling), same as the old notebook loop"""
+    batches go in the same order every epoch (no shuffling), same as the old notebook loop.
+    patience is optional. if set, training stops once the held out loss hasn't improved by at least
+    min_delta khz for that many epochs in a row, and the best epoch's weights go back into the model.
+    epochs is then just the max"""
     train_losses, test_losses = [], []
+    best_loss, best_state, best_epoch = float("inf"), None, 0   # best weights seen so far
+    ref_loss, bad_epochs = float("inf"), 0                      # counts epochs with no real improvement
 
     try:
         for epoch in range(epochs):
@@ -107,9 +113,27 @@ def train(model, optimizer, train_trajectories, test_trajectories, pca,
             tqdm.write(
                 f"  train = {train_loss:.4f} kHz, test = {test_loss:.4f} kHz"
             )
+
+            # early stopping, remember the best weights and count epochs with no real improvement
+            if patience is not None:
+                if test_loss < best_loss:
+                    best_loss, best_epoch = test_loss, epoch + 1
+                    best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+                if test_loss < ref_loss - min_delta:
+                    ref_loss, bad_epochs = test_loss, 0
+                else:
+                    bad_epochs += 1
+                    if bad_epochs >= patience:
+                        tqdm.write(f"no real improvement for {patience} epochs, stopping after epoch {epoch + 1}")
+                        break
     except KeyboardInterrupt:
         # so stopping a run early doesn't throw away the loss curves
         print(f"stopped early after {len(train_losses)} epochs")
+
+    # the last few epochs before stopping were slightly worse, so put the best ones back
+    if best_state is not None:
+        model.load_state_dict(best_state)
+        print(f"best held out loss {best_loss:.4f} kHz at epoch {best_epoch}, those weights are back in the model")
 
     return train_losses, test_losses
 

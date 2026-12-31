@@ -11,11 +11,17 @@
 - Try dropout
 - Could probably add best model saving/tracking @ sm pt
 
-## Dec 29
+## Dec 30, 2026
+**Duration: 2 hrs**
+- making those slides is actually next level procrastination on synopsys
+- made early stopping epoch training loop
+- ran early stopping
+
+## Dec 29, 2026
 **Duration: 1.5 hrs**
 - Started slides for winter break updates
 
-## Dec 28
+## Dec 28, 2026
 **Duration: 1 hr**
 - Updated the model performance tracker (added a Val Loss column, filled in the two Dec 27 rows, old rows are not comparable to these)
 - Ran both models on the real test set ONCE, no changes after seeing it
@@ -36,7 +42,7 @@
     - Dr. Tripp wanted something with amplitude, need to search my call notes for what
     - Train a trimmed only model (jumps kept) to separate trimming from dejumping
 
-## Dec 27 (technically 28 because its like 12:25am)
+## Dec 27 (technically 28 because its like 12:25am), 2026
 **Duration: 1.5 hrs**
 - Built 3 versions of every training trajectory (raw, trimmed, trimmed + dejumped), 20,107 calls resampled to 100 pts
     - Dejumping is the same rule as Netra's (zero steps over 10 kHz, rebuild from the first frame), checked it matches her output
